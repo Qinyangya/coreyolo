@@ -5,7 +5,7 @@ object ProjectBuilder {
     fun buildRGA() {
         ToolchainManager.createCmakeToolchainFile(Config.aarch64)
         val rgaDir = File("aarch64/rkrga")
-        cloneIfNeeded(rgaDir, "https://github.com/airockchip/librga.git")
+        cloneIfNeeded(rgaDir, "https://kkgithub.com/airockchip/librga.git")
         val targetLibDir = File("aarch64/root/usr/local/lib")
         val targetIncludeDir = File("aarch64/root/usr/local/include/rga")
         targetLibDir.mkdirs()
@@ -85,7 +85,7 @@ object ProjectBuilder {
     fun buildMPP() {
         ToolchainManager.createCmakeToolchainFile(Config.aarch64)
         val mppDir = File("aarch64/rkmpp")
-        cloneIfNeeded(mppDir, "https://github.com/HermanChen/mpp.git")
+        cloneIfNeeded(mppDir, "https://kkgithub.com/HermanChen/mpp.git")
         val mppBuildDir = File("aarch64/rkmpp/build")
         mppBuildDir.mkdirs()
         ProcessBuilder(
@@ -102,7 +102,7 @@ object ProjectBuilder {
 
     fun buildRKNPU2() {
         val rknpu2Dir = File("aarch64/rknn-toolkit2")
-        cloneIfNeeded(rknpu2Dir, "https://github.com/airockchip/rknn-toolkit2.git")
+        cloneIfNeeded(rknpu2Dir, "https://kkgithub.com/airockchip/rknn-toolkit2.git")
 
         val targetLibDir = File("aarch64/root/usr/local/lib")
         val targetIncludeDir = File("aarch64/root/usr/local/include")
@@ -118,7 +118,7 @@ object ProjectBuilder {
 
     fun buildMNN() {
         val mnnDir = File("x86_64/MNN")
-        cloneIfNeeded(mnnDir, "https://github.com/alibaba/MNN.git")
+        cloneIfNeeded(mnnDir, "https://kkgithub.com/alibaba/MNN.git")
         ProcessBuilder("git", "fetch", "--tags").directory(mnnDir).runCommand()
         ProcessBuilder("git", "checkout", "3.2.5").directory(mnnDir).runCommand()
 
@@ -198,7 +198,7 @@ object ProjectBuilder {
 
     fun buildFFmpegRockchip() {
         val ffmpegDir = File("aarch64/ffmpeg-rockchip")
-        cloneIfNeeded(ffmpegDir, "https://github.com/nyanmisaka/ffmpeg-rockchip.git")
+        cloneIfNeeded(ffmpegDir, "https://kkgithub.com/nyanmisaka/ffmpeg-rockchip.git")
 
         val configureArgs = arrayOf(
             "./configure",
@@ -243,7 +243,7 @@ object ProjectBuilder {
 
     fun buildFFmpegAscend() {
         val ffmpegDir = File("aarch64/ffmpeg")
-        cloneIfNeeded(ffmpegDir, "https://github.com/FFmpeg/FFmpeg.git")
+        cloneIfNeeded(ffmpegDir, "https://kkgithub.com/FFmpeg/FFmpeg.git")
 
         val configureArgs = arrayOf(
             "./configure",
@@ -327,7 +327,7 @@ object ProjectBuilder {
         if (!File(APP_IMAGE_TOOL).exists()) {
             ProcessBuilder(
                 "wget", "-O", File(APP_IMAGE_TOOL).absolutePath,
-                "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
+                "https://kkgithub.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
             ).runCommand()
             ProcessBuilder("chmod", "+x", File(APP_IMAGE_TOOL).absolutePath).runCommand()
         }
@@ -335,7 +335,7 @@ object ProjectBuilder {
             if (!File("$APP_IMAGE_RUNTIME-$it").exists()) {
                 ProcessBuilder(
                     "wget", "-O", File("$APP_IMAGE_RUNTIME-$it").absolutePath,
-                    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$it",
+                    "https://kkgithub.com/AppImage/type2-runtime/releases/download/continuous/runtime-$it",
                 ).runCommand()
             }
         }

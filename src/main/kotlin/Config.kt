@@ -23,7 +23,7 @@ object Config {
     }
 
     val aarch64 = ArchConfig(
-        mirrorBase = { repo -> "http://ca.us.mirror.archlinuxarm.org/aarch64/$repo" },
+        mirrorBase = { repo -> "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/$repo" },
         packageFile = { pkgName, version, arch -> "$pkgName-$version-$arch.pkg.tar.xz" },
         compilerPrefix = "aarch64-linux-gnu-",
         cpu = "aarch64",
@@ -43,7 +43,7 @@ object Config {
     )
 
     val x86_64 = ArchConfig(
-        mirrorBase = { repo -> "http://mirrors.ocf.berkeley.edu/archlinux/$repo/os/x86_64" },
+        mirrorBase = { repo -> "https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/x86_64" },
         packageFile = { pkgName, version, arch -> "$pkgName-$version-$arch.pkg.tar.zst" },
         compilerPrefix = "",
         cpu = "x86_64",
